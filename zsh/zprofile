@@ -1,0 +1,14 @@
+# Login shells: set up the environment (PATH etc.)
+
+# Homebrew (Apple Silicon, then Intel)
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [[ -x $brew ]]; then
+    eval "$($brew shellenv)"
+    break
+  fi
+done
+unset brew
+
+# Share the login environment bash uses
+[[ -f ~/.profile ]] && emulate sh -c '. ~/.profile'
+true

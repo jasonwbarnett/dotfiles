@@ -1,0 +1,47 @@
+typeset -U path PATH
+export PATH="$HOME/.local/bin:$PATH"
+
+# mise goes first so the tools it manages are found below
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt share_history hist_ignore_dups hist_ignore_space
+
+# Completion and Emacs-style keys (same as bash)
+autoload -Uz compinit && compinit
+bindkey -e
+
+# Prompt: user@host:dir$
+PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%# '
+
+# Colors and ls aliases (older macOS ls has no --color)
+if ls --color=auto -d / &>/dev/null; then
+  alias ls='ls --color=auto'
+else
+  alias ls='ls -G'
+fi
+alias grep='grep --color=auto'
+alias ll='ls -alF' la='ls -A' l='ls -CF'
+
+# Aliases shared with bash, then fasd
+[[ -f ~/git/dotfiles/bash/aliases.sh ]] && source ~/git/dotfiles/bash/aliases.sh
+(( $+commands[fasd] )) && source ~/git/dotfiles/zsh/fasd.zsh
+
+# fzf: Ctrl-R history, Ctrl-T files, Alt-C cd, **<Tab> completion
+if (( $+commands[fzf] )); then
+  if fzf --zsh &>/dev/null; then
+    source <(fzf --zsh)
+  else  # older packaged versions (< 0.48)
+    for f in /usr/share/doc/fzf/examples/{key-bindings,completion}.zsh; do
+      [[ -f $f ]] && source $f
+    done
+    unset f
+  fi
+fi
+
+# Machine-specific settings, not tracked in git
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+true
