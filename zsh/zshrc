@@ -42,6 +42,9 @@ if (( $+commands[fzf] )); then
   fi
 fi
 
+# Global aliases go after the tools above, so they can't expand inside their scripts
+[[ -f ~/git/dotfiles/zsh/global-aliases.zsh ]] && source ~/git/dotfiles/zsh/global-aliases.zsh
+
 # Machine-specific settings, not tracked in git
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 true

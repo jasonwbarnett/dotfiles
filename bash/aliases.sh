@@ -1,15 +1,9 @@
-# Global aliases
+# Navigation and editor
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 alias .....='cd ../../../..'
 alias ......='cd ../../../../..'
-alias C='| wc -l'
-alias H='| head'
-alias L="| less"
-alias N="| /dev/null"
-alias S='| sort'
-alias G='| grep' # now you can do: ls foo G something
 alias vi='nvim'
 alias vim='nvim'
 
