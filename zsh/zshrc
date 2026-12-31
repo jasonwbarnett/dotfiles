@@ -14,6 +14,10 @@ setopt share_history hist_ignore_dups hist_ignore_space
 autoload -Uz compinit && compinit
 bindkey -e
 
+# Tab completion ignores case and opens a menu you can move around with the arrow keys
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+zstyle ':completion:*' menu select
+
 # Prompt: user@host:dir$
 PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%# '
 
