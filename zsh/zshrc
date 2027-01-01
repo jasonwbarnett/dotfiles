@@ -85,6 +85,13 @@ if (( $+commands[fzf] )); then
   fi
 fi
 
+# atuin: Ctrl-R searches history with each command's folder, duration and exit code. It goes
+# after fzf to take over Ctrl-R. Its settings, including any sync server, are in
+# ~/.atuin/config.toml on each machine, not in this repo
+if [[ -o interactive ]] && (( $+commands[atuin] )); then
+  eval "$(atuin init zsh)"
+fi
+
 # Gray suggestions from history (right arrow accepts), then commands colored as you type.
 # Highlighting has to load after everything else that adds key bindings
 for plugin in zsh-autosuggestions zsh-syntax-highlighting; do

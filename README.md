@@ -13,13 +13,22 @@ Optional, used by zsh when installed:
 
 - [fzf](https://github.com/junegunn/fzf)
 - [zoxide](https://github.com/ajeetdsouza/zoxide)
+- [atuin](https://github.com/atuinsh/atuin), for searchable history on Ctrl-R
 - [mise](https://mise.jdx.dev)
 - [starship](https://starship.rs), which needs a [Nerd Font](https://www.nerdfonts.com) in your terminal for its icons
 
-CLI tools, installed with mise. zsh uses eza, fd, bat, fzf and zoxide when they're there:
+CLI tools, installed with mise. zsh uses eza, fd, bat, fzf, zoxide and atuin when they're there:
 
 ```bash
-mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf zoxide yazi lnav
+mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf zoxide yazi lnav atuin
+```
+
+atuin keeps its own history, so bring in what zsh already has. History stays on the
+machine unless you log in to a sync server:
+
+```bash
+atuin config set bind_up_arrow false  # leave the up arrow to zsh
+atuin import zsh
 ```
 
 mise doesn't have nvtop, the GPU monitor:
