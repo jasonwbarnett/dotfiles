@@ -9,8 +9,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # History
 HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
+HISTSIZE=100000
+SAVEHIST=100000
 setopt share_history hist_ignore_dups hist_ignore_space
 
 # Completion and Emacs-style keys (same as bash)
@@ -64,6 +64,14 @@ if (( $+commands[fzf] )); then
     unset f
   fi
 fi
+
+# Gray suggestions from history (right arrow accepts), then commands colored as you type.
+# Highlighting has to load after everything else that adds key bindings
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  f=~/.local/share/zsh/plugins/$plugin/$plugin.zsh
+  [[ -f $f ]] && source $f
+done
+unset plugin f
 
 # Global aliases go after the tools above, so they can't expand inside their scripts
 [[ -f $DOTFILES/zsh/global-aliases.zsh ]] && source $DOTFILES/zsh/global-aliases.zsh

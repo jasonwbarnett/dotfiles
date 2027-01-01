@@ -22,6 +22,13 @@ CLI tools, installed with mise. zsh uses eza, fd, bat and fzf when they're there
 mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf
 ```
 
+zsh plugins, for suggestions and colors as you type:
+
+```bash
+git clone https://github.com/zsh-users/zsh-autosuggestions ~/.local/share/zsh/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.local/share/zsh/plugins/zsh-syntax-highlighting
+```
+
 ## Install
 
 `ln -s` won't replace existing files, so move any you already have out of the

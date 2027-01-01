@@ -112,6 +112,9 @@
   diff = "if command -v delta >/dev/null; then delta; else cat; fi"
   show = "if command -v delta >/dev/null; then delta; else cat; fi"
   log = "if command -v delta >/dev/null; then delta; else cat; fi"
+[delta]
+  # Don't wrap long lines: scroll sideways with the left and right arrows
+  pager = less -RFS
 [advice]
   statusHints = false
 [diff]

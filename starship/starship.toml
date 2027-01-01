@@ -13,6 +13,19 @@ style = "dimmed white"
 [cmd_duration]
 min_time = 500
 show_milliseconds = true
+# Desktop notification when a command took 45 seconds or more
+show_notifications = true
+min_time_to_notify = 45000
+
+# How many commits ahead or behind the remote
+[git_status]
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+
+# Lines added and removed since the last commit
+[git_metrics]
+disabled = false
 
 [aws]
 symbol = " "
@@ -132,6 +145,7 @@ symbol = " "
 symbol = " "
 
 [hostname]
+ssh_only = false
 ssh_symbol = " "
 
 [java]
@@ -308,10 +322,14 @@ symbol = " "
 [spack]
 symbol = " "
 
+# Exit code of a failed command
 [status]
+disabled = false
 symbol = " "
 
+# Marker while sudo works without asking for a password
 [sudo]
+disabled = false
 symbol = " "
 
 [swift]
