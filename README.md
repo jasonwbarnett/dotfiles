@@ -14,7 +14,7 @@ Optional, used by zsh when installed:
 - [fzf](https://github.com/junegunn/fzf)
 - [zoxide](https://github.com/ajeetdsouza/zoxide)
 - [mise](https://mise.jdx.dev)
-- [starship](https://starship.rs), which needs a [Nerd Font](https://www.nerdfonts.com) in your terminal for its icons
+- [starship](https://starship.rs). Its icons need a [Nerd Font](https://www.nerdfonts.com), unless your terminal has them built in, as Ghostty does
 
 CLI tools, installed with mise. zsh uses eza, fd, bat, fzf and zoxide when they're there:
 
