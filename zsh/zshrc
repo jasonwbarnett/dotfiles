@@ -42,9 +42,14 @@ if (( $+commands[eza] )); then
   alias lt='eza --tree --level=2 --icons=auto --group-directories-first'
 fi
 
-# Aliases shared with bash, then fasd
+# Aliases shared with bash
 [[ -f $DOTFILES/bash/aliases.sh ]] && source $DOTFILES/bash/aliases.sh
-(( $+commands[fasd] )) && source $DOTFILES/zsh/fasd.zsh
+
+# zoxide: z jumps to a folder you have used before, zz or zi picks from a list
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+  alias zz='zi'
+fi
 
 # fzf: Ctrl-R history, Ctrl-T files, Alt-C cd, **<Tab> completion
 if (( $+commands[fzf] )); then

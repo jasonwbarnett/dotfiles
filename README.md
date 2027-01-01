@@ -12,14 +12,14 @@ work in both zsh and bash.
 Optional, used by zsh when installed:
 
 - [fzf](https://github.com/junegunn/fzf)
-- [fasd](https://github.com/clvv/fasd)
+- [zoxide](https://github.com/ajeetdsouza/zoxide)
 - [mise](https://mise.jdx.dev)
 - [starship](https://starship.rs), which needs a [Nerd Font](https://www.nerdfonts.com) in your terminal for its icons
 
-CLI tools, installed with mise. zsh uses eza, fd, bat and fzf when they're there:
+CLI tools, installed with mise. zsh uses eza, fd, bat, fzf and zoxide when they're there:
 
 ```bash
-mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf
+mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf zoxide
 ```
 
 zsh plugins, for suggestions and colors as you type:
