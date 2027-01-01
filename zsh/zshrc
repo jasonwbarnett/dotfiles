@@ -1,3 +1,6 @@
+# This repo, wherever it's cloned (follows the ~/.zshrc link)
+DOTFILES=${${(%):-%x}:A:h:h}
+
 typeset -U path PATH
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -18,8 +21,9 @@ bindkey -e
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
 zstyle ':completion:*' menu select
 
-# Prompt: user@host:dir$
+# Prompt: starship if it's installed, otherwise user@host:dir$
 PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%# '
+[[ $TERM != dumb ]] && (( $+commands[starship] )) && eval "$(starship init zsh)"
 
 # Colors and ls aliases (older macOS ls has no --color)
 if ls --color=auto -d / &>/dev/null; then
@@ -30,12 +34,27 @@ fi
 alias grep='grep --color=auto'
 alias ll='ls -alF' la='ls -A' l='ls -CF'
 
+# eza for the long listings. ls itself stays standard, since eza's flags differ (ls -ltr)
+if (( $+commands[eza] )); then
+  alias ll='eza -la --git --icons=auto --group-directories-first'
+  alias la='eza -a --icons=auto --group-directories-first'
+  alias l='eza --icons=auto --group-directories-first'
+  alias lt='eza --tree --level=2 --icons=auto --group-directories-first'
+fi
+
 # Aliases shared with bash, then fasd
-[[ -f ~/git/dotfiles/bash/aliases.sh ]] && source ~/git/dotfiles/bash/aliases.sh
-(( $+commands[fasd] )) && source ~/git/dotfiles/zsh/fasd.zsh
+[[ -f $DOTFILES/bash/aliases.sh ]] && source $DOTFILES/bash/aliases.sh
+(( $+commands[fasd] )) && source $DOTFILES/zsh/fasd.zsh
 
 # fzf: Ctrl-R history, Ctrl-T files, Alt-C cd, **<Tab> completion
 if (( $+commands[fzf] )); then
+  # fd lists files faster, includes hidden ones and skips what .gitignore does
+  if (( $+commands[fd] )); then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  fi
+  (( $+commands[bat] )) && export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
   if fzf --zsh &>/dev/null; then
     source <(fzf --zsh)
   else  # older packaged versions (< 0.48)
@@ -47,7 +66,7 @@ if (( $+commands[fzf] )); then
 fi
 
 # Global aliases go after the tools above, so they can't expand inside their scripts
-[[ -f ~/git/dotfiles/zsh/global-aliases.zsh ]] && source ~/git/dotfiles/zsh/global-aliases.zsh
+[[ -f $DOTFILES/zsh/global-aliases.zsh ]] && source $DOTFILES/zsh/global-aliases.zsh
 
 # Machine-specific settings, not tracked in git
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

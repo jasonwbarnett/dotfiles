@@ -107,6 +107,11 @@
   editor = vim
   excludesfile = ~/.gitignore
   pager =
+[pager]
+  # delta where it's installed, otherwise plain output
+  diff = "if command -v delta >/dev/null; then delta; else cat; fi"
+  show = "if command -v delta >/dev/null; then delta; else cat; fi"
+  log = "if command -v delta >/dev/null; then delta; else cat; fi"
 [advice]
   statusHints = false
 [diff]

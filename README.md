@@ -14,6 +14,13 @@ Optional, used by zsh when installed:
 - [fzf](https://github.com/junegunn/fzf)
 - [fasd](https://github.com/clvv/fasd)
 - [mise](https://mise.jdx.dev)
+- [starship](https://starship.rs), which needs a [Nerd Font](https://www.nerdfonts.com) in your terminal for its icons
+
+CLI tools, installed with mise. zsh uses eza, fd, bat and fzf when they're there:
+
+```bash
+mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf
+```
 
 ## Install
 
@@ -21,15 +28,16 @@ Optional, used by zsh when installed:
 way first.
 
 ```bash
-mkdir -p ~/git ~/.config
-git clone https://github.com/jasonwbarnett/dotfiles.git ~/git/dotfiles
+mkdir -p ~/src ~/.config
+git clone https://github.com/jasonwbarnett/dotfiles.git ~/src/dotfiles
 
-ln -s ~/git/dotfiles/zsh/zshrc ~/.zshrc
-ln -s ~/git/dotfiles/zsh/zprofile ~/.zprofile
-ln -s ~/git/dotfiles/nvim ~/.config/nvim
-ln -s ~/git/dotfiles/tmux/tmux.conf ~/.tmux.conf
-ln -s ~/git/dotfiles/git/gitconfig ~/.gitconfig
-ln -s ~/git/dotfiles/git/gitignore ~/.gitignore
+ln -s ~/src/dotfiles/zsh/zshrc ~/.zshrc
+ln -s ~/src/dotfiles/zsh/zprofile ~/.zprofile
+ln -s ~/src/dotfiles/nvim ~/.config/nvim
+ln -s ~/src/dotfiles/tmux/tmux.conf ~/.tmux.conf
+ln -s ~/src/dotfiles/starship/starship.toml ~/.config/starship.toml
+ln -s ~/src/dotfiles/git/gitconfig ~/.gitconfig
+ln -s ~/src/dotfiles/git/gitignore ~/.gitignore
 
 # vim-plug install
 curl -fLo ~/.local/share/nvim/site/autoload/plug.vim --create-dirs \
@@ -51,10 +59,10 @@ To use the aliases in bash too:
 
 ```bash
 # Debian/Ubuntu: the stock ~/.bashrc loads ~/.bash_aliases
-ln -s ~/git/dotfiles/bash/aliases.sh ~/.bash_aliases
+ln -s ~/src/dotfiles/bash/aliases.sh ~/.bash_aliases
 
 # macOS
-echo "[[ -f ~/git/dotfiles/bash/aliases.sh ]] && source ~/git/dotfiles/bash/aliases.sh" >> ~/.bash_profile
+echo "[[ -f ~/src/dotfiles/bash/aliases.sh ]] && source ~/src/dotfiles/bash/aliases.sh" >> ~/.bash_profile
 ```
 
 ## Having issues?
