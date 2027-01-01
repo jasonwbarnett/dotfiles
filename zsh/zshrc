@@ -45,10 +45,12 @@ fi
 # Aliases shared with bash
 [[ -f $DOTFILES/bash/aliases.sh ]] && source $DOTFILES/bash/aliases.sh
 
-# zoxide: z jumps to a folder you have used before, zz or zi picks from a list
-if (( $+commands[zoxide] )); then
-  eval "$(zoxide init zsh)"
-  alias zz='zi'
+# zoxide: cd also jumps to folders you have used before (cd dot), and cdi picks from a
+# list. z, zi and zz do the same. Only in interactive shells, because tools that source
+# this file (like Claude Code) need the plain cd
+if [[ -o interactive ]] && (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh --cmd cd)"
+  alias z='cd' zi='cdi' zz='cdi'
 fi
 
 # fzf: Ctrl-R history, Ctrl-T files, Alt-C cd, **<Tab> completion
