@@ -3,25 +3,54 @@
 zsh is the default shell. The aliases in `bash/aliases.sh` are shared, so they
 work in both zsh and bash.
 
-## Requirements
+## Install
 
-- zsh
-- neovim
-- [vim-plug](https://github.com/junegunn/vim-plug)
+Install these first:
 
-Optional, used by zsh when installed:
+- git, curl and zsh
+- [neovim](https://neovim.io)
+- [mise](https://mise.jdx.dev), which installs the CLI tools
 
-- [fzf](https://github.com/junegunn/fzf)
-- [zoxide](https://github.com/ajeetdsouza/zoxide)
-- [atuin](https://github.com/atuinsh/atuin), for searchable history on Ctrl-R
-- [mise](https://mise.jdx.dev)
-- [starship](https://starship.rs). Its icons need a [Nerd Font](https://www.nerdfonts.com), unless your terminal has them built in, as Ghostty does
-
-CLI tools, installed with mise. zsh uses eza, fd, bat, fzf, zoxide and atuin when they're there:
+Then clone the repo and run `sync-dot`:
 
 ```bash
-mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf zoxide yazi lnav atuin
+git clone https://github.com/jasonwbarnett/dotfiles.git ~/src/dotfiles
+~/src/dotfiles/bin/sync-dot
 ```
+
+If a file is already in the way, `sync-dot` renames it to `<name>.backup-<date>` before linking.
+
+Make zsh the default shell (already the case on macOS), then log out and back in:
+
+```bash
+chsh -s "$(command -v zsh)"
+```
+
+## Sync
+
+Commit and push a change on one machine, then run this on the others:
+
+```bash
+sync-dot
+```
+
+It pulls the repo, links any new files, and installs missing tools and plugins. It also
+updates the zsh and neovim plugins. `sync-dot --no-pull` does the same without pulling, which is
+handy for trying a change before you commit it.
+
+`sync-dot` doesn't upgrade tools that are already installed. For that, run `mise upgrade`.
+
+To add:
+
+- **a file:** put it in the repo and add a line to `links` in `bin/sync-dot`
+- **a CLI tool:** add it to `mise/dotfiles.toml`. `mise use -g` is for tools you only want on one machine
+
+Put machine-specific zsh settings in `~/.zshrc.local`, which isn't tracked.
+
+## Extras
+
+starship's icons need a [Nerd Font](https://www.nerdfonts.com), unless your terminal has
+them built in, as Ghostty does.
 
 atuin keeps its own history, so bring in what zsh already has. History stays on the
 machine unless you log in to a sync server:
@@ -38,64 +67,16 @@ sudo apt install nvtop  # Debian/Ubuntu
 brew install nvtop      # macOS
 ```
 
-zsh plugins, for suggestions and colors as you type:
-
-```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions ~/.local/share/zsh/plugins/zsh-autosuggestions
-git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.local/share/zsh/plugins/zsh-syntax-highlighting
-```
-
-## Install
-
-`ln -s` won't replace existing files, so move any you already have out of the
-way first.
-
-```bash
-mkdir -p ~/src ~/.config
-git clone https://github.com/jasonwbarnett/dotfiles.git ~/src/dotfiles
-
-ln -s ~/src/dotfiles/zsh/zshrc ~/.zshrc
-ln -s ~/src/dotfiles/zsh/zprofile ~/.zprofile
-ln -s ~/src/dotfiles/nvim ~/.config/nvim
-ln -s ~/src/dotfiles/tmux/tmux.conf ~/.tmux.conf
-ln -s ~/src/dotfiles/starship/starship.toml ~/.config/starship.toml
-ln -s ~/src/dotfiles/yazi ~/.config/yazi
-ln -s ~/src/dotfiles/git/gitconfig ~/.gitconfig
-ln -s ~/src/dotfiles/git/gitignore ~/.gitignore
-
-# vim-plug install
-curl -fLo ~/.local/share/nvim/site/autoload/plug.vim --create-dirs \
-    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-nvim +PlugInstall +qa
-
-# yazi plugins, listed in yazi/package.toml
-ya pkg install
-```
-
-Make zsh the default shell (already the case on macOS), then log out and back in:
-
-```bash
-chsh -s "$(command -v zsh)"
-```
-
-Put machine-specific zsh settings in `~/.zshrc.local`, which isn't tracked.
-
 ### bash
 
-To use the aliases in bash too:
+The aliases in `bash/aliases.sh` are linked to `~/.bash_aliases`, which the stock `~/.bashrc`
+on Debian and Ubuntu loads. On macOS, load it yourself:
 
 ```bash
-# Debian/Ubuntu: the stock ~/.bashrc loads ~/.bash_aliases
-ln -s ~/src/dotfiles/bash/aliases.sh ~/.bash_aliases
-
-# macOS
-echo "[[ -f ~/src/dotfiles/bash/aliases.sh ]] && source ~/src/dotfiles/bash/aliases.sh" >> ~/.bash_profile
+echo "[[ -f ~/.bash_aliases ]] && source ~/.bash_aliases" >> ~/.bash_profile
 ```
 
 ## Having issues?
 
-You may want to try deleting the `~/.vim` directory completely and reinstall
-plugins.
-
-  1. `nvim`
-  2. `:PlugInstall`
+For neovim plugin problems, try deleting the `~/.vim` directory completely, then run `sync-dot`
+to reinstall them.

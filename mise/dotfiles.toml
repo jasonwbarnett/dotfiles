@@ -1,0 +1,23 @@
+# CLI tools for every machine. bin/sync-dot links this to ~/.config/mise/conf.d/dotfiles.toml.
+# Add shared tools here: `mise use -g` writes to ~/.config/mise/config.toml, which is for
+# this machine only.
+[tools]
+atuin = "latest"
+bat = "latest"
+btop = "latest"
+delta = "latest"
+duf = "latest"
+dust = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+hyperfine = "latest"
+lazygit = "latest"
+lnav = "latest"
+ripgrep = "latest"
+sd = "latest"
+starship = "latest"
+tealdeer = "latest"
+yazi = "latest"
+yq = "latest"
+zoxide = "latest"

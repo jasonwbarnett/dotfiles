@@ -1,0 +1,143 @@
+#!/usr/bin/env bash
+# Sync this machine with the dotfiles repo: pull, link, then install tools and plugins.
+# Safe to run as often as you like. Works with the bash 3.2 that macOS ships.
+set -u
+
+usage() {
+  cat <<'EOF'
+Usage: sync-dot [--no-pull]
+
+Pulls the dotfiles repo, links its files into place, and installs tools and plugins.
+
+  --no-pull   skip the pull and apply the repo as it is now
+EOF
+}
+
+pull=true
+case "${1:-}" in
+  '') ;;
+  --no-pull) pull=false ;;
+  -h|--help) usage; exit ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+# repo path : where it goes under $HOME
+links='
+bin/sync-dot            : .local/bin/sync-dot
+zsh/zshrc               : .zshrc
+zsh/zprofile            : .zprofile
+bash/aliases.sh         : .bash_aliases
+git/gitconfig           : .gitconfig
+git/gitignore           : .gitignore
+tmux/tmux.conf          : .tmux.conf
+nvim                    : .config/nvim
+yazi                    : .config/yazi
+starship/starship.toml  : .config/starship.toml
+mise/dotfiles.toml      : .config/mise/conf.d/dotfiles.toml
+'
+
+# Find the repo, following the ~/.local/bin link
+self=${BASH_SOURCE[0]}
+[ -L "$self" ] && self=$(readlink "$self")
+repo=$(cd "$(dirname "$self")/.." && pwd -P) || exit 1
+export PATH="$HOME/.local/bin:$PATH"
+failed=false
+
+step() { printf '\n==> %s\n' "$*"; }
+warn() { printf 'warning: %s\n' "$*" >&2; failed=true; }
+has() { command -v "$1" >/dev/null 2>&1; }
+
+# Run a tool whether or not this shell has mise activated
+run() { if has mise; then mise exec -- "$@"; else "$@"; fi; }
+
+if $pull; then
+  step "Pulling $repo"
+  if ! git -C "$repo" pull --ff-only; then
+    echo "error: couldn't pull, so nothing was changed. Fix it in $repo, or use --no-pull." >&2
+    exit 1
+  fi
+  # Start again, since the pull may have updated this script
+  exec "$repo/bin/sync-dot" --no-pull
+fi
+
+# Tools read project settings from the current folder, so don't run them inside one
+cd "$HOME" || exit 1
+
+step "Linking files"
+stamp=$(date +%Y%m%d-%H%M%S)
+while read -r src _ dest; do
+  [ -n "$src" ] || continue
+  from=$repo/$src
+  to=$HOME/$dest
+  [ "$(readlink "$to")" = "$from" ] && continue
+  if ! mkdir -p "$(dirname "$to")"; then
+    warn "couldn't create the folder for ~/$dest"
+    continue
+  fi
+  if [ -e "$to" ] || [ -L "$to" ]; then
+    if ! mv "$to" "$to.backup-$stamp"; then
+      warn "couldn't back up ~/$dest, so it was left alone"
+      continue
+    fi
+    echo "backed up ~/$dest to ~/$dest.backup-$stamp"
+  fi
+  if ln -s "$from" "$to"; then
+    echo "linked ~/$dest"
+  else
+    warn "couldn't link ~/$dest"
+  fi
+done <<EOF
+$links
+EOF
+
+step "Installing tools"
+if has mise; then
+  mise install || warn "mise couldn't install everything"
+else
+  warn "mise isn't installed, so tools were skipped. See https://mise.jdx.dev"
+fi
+
+step "Updating zsh plugins"
+plugins=$HOME/.local/share/zsh/plugins
+for name in zsh-autosuggestions zsh-syntax-highlighting; do
+  if [ -d "$plugins/$name" ]; then
+    git -C "$plugins/$name" pull --quiet --ff-only || warn "couldn't update $name"
+  else
+    git clone --quiet "https://github.com/zsh-users/$name" "$plugins/$name" ||
+      warn "couldn't install $name"
+  fi
+done
+
+step "Updating neovim plugins"
+if has nvim; then
+  plug=$HOME/.local/share/nvim/site/autoload/plug.vim
+  [ -f "$plug" ] || curl -fsSLo "$plug" --create-dirs \
+    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  # Exits with an error if any plugin is still missing afterwards
+  nvim --headless '+PlugUpdate --sync' \
+    "+if !exists('g:plugs') || !empty(filter(values(g:plugs), '!isdirectory(v:val.dir)')) | cquit | endif" \
+    +qa >/dev/null 2>&1 || warn "some neovim plugins are missing. Run :PlugUpdate in nvim to see why"
+else
+  warn "neovim isn't installed, so its plugins were skipped"
+fi
+
+step "Installing yazi plugins"
+if run ya --version >/dev/null 2>&1; then
+  run ya pkg install || warn "couldn't install the yazi plugins"
+else
+  warn "yazi isn't installed, so its plugins were skipped"
+fi
+
+# Changes that other machines can't get yet
+if [ -n "$(git -C "$repo" status --porcelain)" ]; then
+  printf '\nnote: %s has changes you have not committed\n' "$repo"
+fi
+if [ -n "$(git -C "$repo" log --oneline '@{upstream}..' 2>/dev/null)" ]; then
+  printf '\nnote: %s has commits you have not pushed\n' "$repo"
+fi
+
+if $failed; then
+  printf '\nFinished with warnings (see above).\n' >&2
+  exit 1
+fi
+printf '\nDone. Open a new terminal, or run: exec zsh\n'
