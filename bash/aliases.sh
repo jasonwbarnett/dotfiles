@@ -50,8 +50,6 @@ alias gb='git b'
 # Staged and cached are the same thing
 alias gdc='git diff --cached -w'
 alias gds='git diff --staged -w'
-alias gpub='grb publish'
-alias gtr='grb track'
 alias gpl='git pull'
 alias gpff='git pull --ff-only'
 alias gplr='git pull --rebase'
