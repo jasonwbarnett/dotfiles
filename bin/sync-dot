@@ -109,12 +109,12 @@ for name in zsh-autosuggestions zsh-syntax-highlighting; do
 done
 
 step "Updating neovim plugins"
-if has nvim; then
+if run nvim --version >/dev/null 2>&1; then
   plug=$HOME/.local/share/nvim/site/autoload/plug.vim
   [ -f "$plug" ] || curl -fsSLo "$plug" --create-dirs \
     https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
   # Exits with an error if any plugin is still missing afterwards
-  nvim --headless '+PlugUpdate --sync' \
+  run nvim --headless '+PlugUpdate --sync' \
     "+if !exists('g:plugs') || !empty(filter(values(g:plugs), '!isdirectory(v:val.dir)')) | cquit | endif" \
     +qa >/dev/null 2>&1 || warn "some neovim plugins are missing. Run :PlugUpdate in nvim to see why"
 else

@@ -8,8 +8,7 @@ work in both zsh and bash.
 Install these first:
 
 - git, curl and zsh
-- [neovim](https://neovim.io)
-- [mise](https://mise.jdx.dev), which installs the CLI tools
+- [mise](https://mise.jdx.dev), which installs neovim and the CLI tools
 
 Then clone the repo and run `sync-dot`:
 
