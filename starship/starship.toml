@@ -1,5 +1,19 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Clock on the right: when this prompt appeared, so when the last command finished
+right_format = "$time"
+
+[time]
+disabled = false
+format = "[$time]($style)"
+time_format = "%H:%M:%S"
+style = "dimmed white"
+
+# How long the last command took, if it was half a second or more
+[cmd_duration]
+min_time = 500
+show_milliseconds = true
+
 [aws]
 symbol = " "
 
@@ -54,6 +68,10 @@ symbol = " "
 symbol = " "
 
 [directory]
+# Show up to 4 folders, including the ones above a git repo
+truncate_to_repo = false
+truncation_length = 4
+truncation_symbol = "…/"
 read_only = " 󰌾"
 
 [docker_context]
