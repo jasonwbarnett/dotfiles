@@ -19,7 +19,14 @@ Optional, used by zsh when installed:
 CLI tools, installed with mise. zsh uses eza, fd, bat, fzf and zoxide when they're there:
 
 ```bash
-mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf zoxide
+mise use -g starship fd sd ripgrep eza bat delta dust duf btop yq lazygit tealdeer hyperfine fzf zoxide yazi lnav
+```
+
+mise doesn't have nvtop, the GPU monitor:
+
+```bash
+sudo apt install nvtop  # Debian/Ubuntu
+brew install nvtop      # macOS
 ```
 
 zsh plugins, for suggestions and colors as you type:
@@ -43,6 +50,7 @@ ln -s ~/src/dotfiles/zsh/zprofile ~/.zprofile
 ln -s ~/src/dotfiles/nvim ~/.config/nvim
 ln -s ~/src/dotfiles/tmux/tmux.conf ~/.tmux.conf
 ln -s ~/src/dotfiles/starship/starship.toml ~/.config/starship.toml
+ln -s ~/src/dotfiles/yazi ~/.config/yazi
 ln -s ~/src/dotfiles/git/gitconfig ~/.gitconfig
 ln -s ~/src/dotfiles/git/gitignore ~/.gitignore
 
@@ -50,6 +58,9 @@ ln -s ~/src/dotfiles/git/gitignore ~/.gitignore
 curl -fLo ~/.local/share/nvim/site/autoload/plug.vim --create-dirs \
     https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 nvim +PlugInstall +qa
+
+# yazi plugins, listed in yazi/package.toml
+ya pkg install
 ```
 
 Make zsh the default shell (already the case on macOS), then log out and back in:

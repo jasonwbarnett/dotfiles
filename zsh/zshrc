@@ -53,6 +53,19 @@ if [[ -o interactive ]] && (( $+commands[zoxide] )); then
   alias z='cd' zi='cdi' zz='cdi'
 fi
 
+# y opens the yazi file manager, and q leaves you in the folder you browsed to (Q doesn't)
+if (( $+commands[yazi] )); then
+  y() {
+    local tmp dir
+    tmp=$(mktemp -t yazi-cwd.XXXXXX) || return
+    command yazi "$@" --cwd-file="$tmp"
+    dir=$(<"$tmp")
+    command rm -f -- "$tmp"
+    [[ -n $dir && $dir != $PWD && -d $dir ]] && builtin cd -- "$dir"
+    return 0
+  }
+fi
+
 # fzf: Ctrl-R history, Ctrl-T files, Alt-C cd, **<Tab> completion
 if (( $+commands[fzf] )); then
   # fd lists files faster, includes hidden ones and skips what .gitignore does
